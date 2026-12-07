@@ -39,9 +39,22 @@ services:
       INVITE_WEB_URL: ${INVITE_WEB_URL:-https://${WEB_FQDN}/}
       WEBPUSH_BACKEND_URL: ${WEBPUSH_BACKEND_URL:-https://${API_FQDN}}
       WEBPUSH_BACKEND_KEY: ${IRC_SERVER_KEY}
-    env_file:
-      - path: .env
-        required: false
+      SERVER_NAME:
+      NETWORK_NAME:
+      ADMIN_EMAIL:
+      MOTD_TEXT:
+      API_FQDN:
+      OPER_NAME:
+      OPER_PASSWORD:
+      OPER_MASK:
+      RPC_PASSWORD:
+      RPC_PORT:
+      CLOAK_KEY1:
+      CLOAK_KEY2:
+      CLOAK_KEY3:
+      INVITE_IRC_HOST:
+      INVITE_IRC_PORT:
+      TZ:
     healthcheck:
       test: ["CMD-SHELL", "nc -z localhost ${WS_PORT:-8080}"]
       interval: 5s
@@ -121,9 +134,47 @@ services:
       VOICE_TURN_DISABLE_EMBEDDED: ${VOICE_TURN_DISABLE_EMBEDDED:-}
       VOICE_WEBRTC_PORT_MIN: "${VOICE_WEBRTC_PORT_MIN:-50000}"
       VOICE_WEBRTC_PORT_MAX: "${VOICE_WEBRTC_PORT_MAX:-50100}"
-    env_file:
-      - path: .env
-        required: false
+      MAX_UPLOAD_SIZE_MB:
+      ALLOWED_EXTENSIONS:
+      IMAGE_COMPRESSION_ENABLED:
+      IMAGE_CONVERT_TO_JPEG:
+      IMAGE_JPEG_QUALITY:
+      IMAGE_MAX_HEIGHT:
+      IMAGE_MAX_WIDTH:
+      CLAMAV_CMD:
+      CLAMAV_ENABLED:
+      PASSWORD_SALT_SIZE:
+      VAPID_KEY_FILE:
+      VAPID_SUBJECT:
+      OAUTH_PROXY_GITHUB:
+      OAUTH_PROXY_GITHUB_CLIENT_SECRET:
+      OAUTH_PROXY_GOOGLE:
+      OAUTH_PROXY_GOOGLE_CLIENT_SECRET:
+      AI_API_KEY:
+      AI_CHAT_API_KEY:
+      AI_CHAT_BASE_URL:
+      AI_CHAT_MODEL:
+      AI_STT_API_KEY:
+      AI_STT_BASE_URL:
+      AI_STT_MODEL:
+      AI_TTS_API_KEY:
+      AI_TTS_BASE_URL:
+      AI_TTS_MODEL:
+      AI_TTS_PROVIDER:
+      AI_TTS_VOICE:
+      ORCA_CHANNELS:
+      ORCA_CHAT_LISTEN:
+      ORCA_LOG_DB:
+      ORCA_NICK:
+      ORCA_PUSHBOT_TOKEN:
+      ORCA_TTS_SPEED:
+      ORCA_VOICE_CHANNELS:
+      ORCA_VOICE_WAKE_ONLY:
+      ORCA_WAKE_WORDS:
+      PUSHBOT_GATEWAY_URL:
+      PUSHBOT_INSECURE:
+      SENTRY_API_BASE:
+      TZ:
 
   obby:
     # renovate: datasource=docker depName=obbyworld/obby
@@ -132,9 +183,21 @@ services:
     profiles: ["frontend"]
     expose:
       - "80"
-    env_file:
-      - path: .env
-        required: false
+    environment:
+      VITE_DEFAULT_IRC_SERVER:
+      VITE_DEFAULT_IRC_SERVER_NAME:
+      VITE_DEFAULT_IRC_CHANNELS:
+      VITE_HIDE_SERVER_LIST:
+      VITE_DEFAULT_OAUTH_PROVIDER_LABEL:
+      VITE_DEFAULT_OAUTH_ISSUER:
+      VITE_DEFAULT_OAUTH_CLIENT_ID:
+      VITE_DEFAULT_OAUTH_SCOPES:
+      VITE_DEFAULT_OAUTH_REDIRECT_URI:
+      VITE_DEFAULT_OAUTH_TOKEN_KIND:
+      VITE_DEFAULT_OAUTH_SERVER_PROVIDER:
+      VITE_DEFAULT_OAUTH_AUTHORIZE_URL:
+      VITE_DEFAULT_OAUTH_TOKEN_URL:
+      TZ:
     labels:
       - traefik.enable=true
       - traefik.http.routers.web.rule=Host(`${WEB_FQDN}`)
@@ -155,16 +218,11 @@ services:
       - ${OBBY_PANEL_DATA_BIND:-/data/obby/panel-data}:/app/data
     environment:
       PORT: "8080"
-      UNREAL_RPC_URL: ${UNREAL_RPC_URL:-ws://obbyircd:8600/}
-      UNREAL_RPC_USERNAME: ${UNREAL_RPC_USERNAME:-admin}
-      UNREAL_RPC_PASSWORD: ${RPC_PASSWORD}
       USE_MOCK_DATA: "${PANEL_USE_MOCK_DATA:-false}"
       JWT_SECRET: ${PANEL_JWT_SECRET}
       WEBPANEL_ADMIN_USER: ${PANEL_ADMIN_USER:-admin}
       WEBPANEL_ADMIN_PASSWORD: ${PANEL_ADMIN_PASSWORD}
-    env_file:
-      - path: .env
-        required: false
+      TZ:
     labels:
       - traefik.enable=true
       - traefik.http.routers.panel.rule=Host(`${PANEL_FQDN}`)

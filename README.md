@@ -33,6 +33,10 @@ your own reverse proxy. Cloak keys, oper password, and TURN secret
 are auto-generated on first run if you leave them blank, but they
 should be set explicitly for any deployment you care about.
 
+Each service gets only the variables `compose.yaml` lists for it. To pass
+another one, such as a variable your `obbyircd.conf` reads, add it to that
+service's `environment` in a `compose.override.yaml`.
+
 ## Profiles
 
 | Profile | Services brought up |
