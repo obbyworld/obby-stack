@@ -32,13 +32,7 @@ class ComposeStack:
                 dst = self.data_root / sub.name
                 if sub.is_dir():
                     shutil.copytree(sub, dst, dirs_exist_ok=True)
-        self.env_file = self.data_root / "test.env"
         self.env = self._build_env(env_overrides or {})
-        self._write_env_file()
-
-    def _write_env_file(self):
-        lines = [f"{k}={v}" for k, v in self.env.items() if k != "COMPOSE_PROJECT_NAME"]
-        self.env_file.write_text("\n".join(lines) + "\n")
 
     def _build_env(self, overrides):
         env = {
@@ -84,7 +78,7 @@ class ComposeStack:
             "-f", str(COMPOSE_OVERRIDE),
             *args,
         ]
-        full_env = {**os.environ, **self.env, "E2E_ENV_FILE": str(self.env_file)}
+        full_env = {**os.environ, **self.env}
         return subprocess.run(
             cmd, env=full_env, check=check, text=True,
             capture_output=capture,
