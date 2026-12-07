@@ -35,7 +35,8 @@ should be set explicitly for any deployment you care about.
 
 Each service gets only the variables `compose.yaml` lists for it. To pass
 another one, such as a variable your `obbyircd.conf` reads, add it to that
-service's `environment` in a `compose.override.yaml`.
+service's `environment` in a `compose.override.yaml`. Coolify passes all
+of them to every service.
 
 ## Profiles
 

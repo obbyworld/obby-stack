@@ -44,7 +44,7 @@ def test_each_secret_reaches_only_the_services_that_use_it(tmp_path):
     dotenv = tmp_path / ".env"
     dotenv.write_text("".join(f"{name}={value}\n" for name, value in secrets.items()))
     stack = ComposeStack()
-    stack.env = {}
+    stack.env = {"COMPOSE_PROJECT_NAME": stack.project, **secrets}
     try:
         config = stack._compose(
             "--project-directory", str(tmp_path), "--profile", "*",
